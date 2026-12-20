@@ -1,4 +1,4 @@
-// KelpCrate - Settings Screen
+// FogHarbor - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/KELPCRATE_privacy.html';
+    'https://freeprivacyone.netdummy.org/FOGHARBOR_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export crate data as CSV'),
+              subtitle: const Text('Export mooring data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Crate Number,Diver,Start Date,Return Date,Status,Amount,Fee');
+                  csv.writeln('Mooring Number,Pilot,Start Date,Return Date,Status,Amount,Fee');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Crates Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Moorings Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample fronds, divers, and crates'),
+              subtitle: const Text('Add sample lanterns, pilots, and moorings'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all fronds, divers, and crates'),
+              subtitle: const Text('Delete all lanterns, pilots, and moorings'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL fronds, divers, and crates. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL lanterns, pilots, and moorings. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'KelpCrate Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'FogHarbor Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'KelpCrate works completely offline. No internet connection is required or used.\n\n'
+                      'FogHarbor works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in KelpCrate. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in FogHarbor. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('KelpCrate Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('FogHarbor Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Frond Management\n'),
-                        Text('✓ Diver Management\n'),
+                        Text('✓ Lantern Management\n'),
+                        Text('✓ Pilot Management\n'),
                         Text('✓ Order Tracking\n'),
-                        Text('✓ Frond Return\n'),
-                        Text('✓ Frond Fee Records\n'),
+                        Text('✓ Lantern Return\n'),
+                        Text('✓ Lantern Fee Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using KelpCrate!'),
+                        Text('Thank you for using FogHarbor!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Crate Reminder'),
+        title: const Text('Mooring Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

@@ -1,4 +1,4 @@
-// KelpCrate - Main App Entry Point
+// FogHarbor - Main App Entry Point
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -29,7 +29,7 @@ class UserScreen extends ConsumerWidget {
         }
 
         return MaterialApp(
-          title: 'KelpCrate',
+          title: 'FogHarbor',
           debugShowCheckedModeBanner: false,
           theme: KitTheme.lightTheme,
           darkTheme: KitTheme.darkTheme,
@@ -38,7 +38,7 @@ class UserScreen extends ConsumerWidget {
         );
       },
       loading: () => MaterialApp(
-        title: 'KelpCrate',
+        title: 'FogHarbor',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         darkTheme: KitTheme.darkTheme,
@@ -49,7 +49,7 @@ class UserScreen extends ConsumerWidget {
         ),
       ),
       error: (error, stack) => MaterialApp(
-        title: 'KelpCrate',
+        title: 'FogHarbor',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         home: Scaffold(

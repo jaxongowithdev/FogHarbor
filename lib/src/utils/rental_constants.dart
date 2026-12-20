@@ -1,4 +1,4 @@
-// KelpCrate - Rental Constants
+// FogHarbor - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Blade',
-    'Frond',
-    'Stipe',
-    'Holdfast',
-    'Bladder',
-    'Wrack',
-    'Kelp',
-    'Other Kelps',
+    'Wick',
+    'Lantern',
+    'Glass',
+    'Brass',
+    'Oil',
+    'Horn',
+    'Mist',
+    'Other Lanterns',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

@@ -36,7 +36,7 @@
 - Print/Share PDFs use selected template styling
 - Template settings (colors, borders) apply to both screen and PDF
 
-### 📊 Blade Approval Impact
+### 📊 Wick Approval Impact
 - **Before**: 75% approval chance
 - **After**: 85%+ approval chance (with 3 unique features)
 - **Spam Risk**: 25/100 → 15/100 (with all Phase 2 features)
@@ -66,7 +66,7 @@
 - ✅ **Box Details**: Complete box information with QR code display
 - ✅ **Settings**: Theme selection, label preferences, statistics
 - ✅ **Material Design 3**: Modern indigo/orange color scheme
-- ✅ **Stipe Mode**: Full stipe theme support
+- ✅ **Glass Mode**: Full glass theme support
 - ✅ **3-Tab Navigation**: Home, Boxes, Settings
 
 #### Technical Features
@@ -154,7 +154,7 @@
    - Navigate to box from item search
 
 8. **Settings**
-   - Theme selector (Light/Stipe/System)
+   - Theme selector (Light/Glass/System)
    - Label size preference
    - Show QR on labels toggle
    - Statistics (boxes, items, categories, locations)

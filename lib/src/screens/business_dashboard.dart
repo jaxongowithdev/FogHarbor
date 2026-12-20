@@ -1,4 +1,4 @@
-// KelpCrate - Dashboard Screen
+// FogHarbor - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -23,8 +23,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('KelpCrate'),
-          error: (_, __) => const Text('KelpCrate'),
+          loading: () => const Text('FogHarbor'),
+          error: (_, __) => const Text('FogHarbor'),
         ),
         actions: [
           IconButton(
@@ -46,31 +46,34 @@ class BusinessDashboard extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
             const Text(
-              'KELP DOCK',
+              'FOG PIER',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Georgia',
-                letterSpacing: 2.2,
+                fontFamily: 'Palatino',
+                letterSpacing: 2.4,
                 fontSize: 12,
-                color: KitTheme.tide,
+                color: KitTheme.amber,
               ),
             ),
             const SizedBox(height: 4),
             const Text(
-              'Fronds on the tide line',
+              'Lanterns in the fog',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Georgia',
+                fontFamily: 'Palatino',
                 fontSize: 28,
                 fontWeight: FontWeight.w700,
-                color: KitTheme.kelp,
+                color: KitTheme.navy,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Fronds, divers, and crate returns stay on this device.',
+              'Lanterns, pilots, and mooring returns stay on this device.',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Georgia',
+                fontFamily: 'Palatino',
                 fontSize: 15,
-                color: Color(0xFF4A655A),
+                color: Color(0xFF5A6774),
               ),
             ),
             const SizedBox(height: 16),
@@ -88,18 +91,21 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _TideRow(label: 'Fronds in crate', value: '$total'),
-                    _TideRow(label: 'Ready on the dock', value: '$ready'),
-                    _TideRow(label: 'Out with divers', value: '$held'),
-                    _TideRow(label: 'Resting', value: '$rest'),
+                    _FogChip(label: 'Lanterns', value: '$total'),
+                    _FogChip(label: 'Ready', value: '$ready'),
+                    _FogChip(label: 'Out', value: '$held'),
+                    _FogChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
+            const SizedBox(height: 8),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -109,10 +115,12 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _TideRow(label: 'Open crates', value: '$active'),
-                    _TideRow(label: 'Overdue', value: '$overdue'),
+                    _FogChip(label: 'Open moorings', value: '$active'),
+                    _FogChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -120,30 +128,30 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _KelpAction(
+            _FogAction(
               key: const ValueKey('add_equipment_button'),
-              label: 'Add Frond',
+              label: 'Add Lantern',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const EquipmentFormScreen())),
             ),
             const SizedBox(height: 8),
-            _KelpAction(
+            _FogAction(
               key: const ValueKey('create_rental_button'),
-              label: 'Open Crate',
+              label: 'Open Mooring',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const CreateRentalScreen())),
             ),
             const SizedBox(height: 8),
-            _KelpAction(
+            _FogAction(
               key: const ValueKey('add_customer_button'),
-              label: 'Add Diver',
+              label: 'Add Pilot',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const CustomerFormScreen())),
             ),
             const SizedBox(height: 8),
-            _KelpAction(
+            _FogAction(
               key: const ValueKey('process_return_button'),
-              label: 'Return Frond',
+              label: 'Return Lantern',
               onPressed: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const RentalListView())),
             ),
@@ -154,44 +162,34 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _TideRow extends StatelessWidget {
+class _FogChip extends StatelessWidget {
   final String label;
   final String value;
-  const _TideRow({required this.label, required this.value});
+  const _FogChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      width: 160,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: KitTheme.line),
+        color: KitTheme.navy,
+        borderRadius: BorderRadius.circular(4),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 8,
-            height: 28,
-            decoration: BoxDecoration(
-              color: KitTheme.kelp,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Georgia',
-                    color: Color(0xFF4A655A),
-                    fontSize: 15)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Palatino',
+                  color: KitTheme.amber,
+                  fontSize: 13)),
+          const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Georgia',
-                  color: KitTheme.kelp,
-                  fontSize: 22,
+                  fontFamily: 'Palatino',
+                  color: KitTheme.fog,
+                  fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -199,27 +197,26 @@ class _TideRow extends StatelessWidget {
   }
 }
 
-class _KelpAction extends StatelessWidget {
+class _FogAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _KelpAction({super.key, required this.label, required this.onPressed});
+  const _FogAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: ElevatedButton(
+      child: OutlinedButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: KitTheme.kelp,
-          foregroundColor: KitTheme.foam,
-          elevation: 0,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: KitTheme.navy,
+          side: const BorderSide(color: KitTheme.navy, width: 1.4),
           padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         ),
         child: Text(label,
             style: const TextStyle(
-                fontFamily: 'Georgia', fontWeight: FontWeight.w700)),
+                fontFamily: 'Palatino', fontWeight: FontWeight.w700)),
       ),
     );
   }

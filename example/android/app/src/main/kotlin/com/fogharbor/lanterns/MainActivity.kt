@@ -1,4 +1,4 @@
-package com.kelpcrate.fronds
+package com.fogharbor.lanterns
 
 import io.flutter.embedding.android.FlutterActivity
 

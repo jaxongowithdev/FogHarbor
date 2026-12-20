@@ -1,5 +1,5 @@
 name: user_screen
-description: "KelpCrate - Offline harbor frond book. Track fronds, divers, crates, frond fees, and return dates on device. No sign-in and no network."
+description: "FogHarbor - Offline harbor lantern book. Track lanterns, pilots, moorings, lantern fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
