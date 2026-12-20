@@ -1,4 +1,4 @@
-// BirchVault - Warden Details Screen
+// KelpCrate - Diver Details Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/rental_database.dart';
@@ -19,7 +19,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Warden Details'),
+        title: const Text('Diver Details'),
         actions: [
           IconButton(
             key: const ValueKey('edit_customer_button'),
@@ -62,7 +62,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           }
 
           if (!snapshot.hasData || snapshot.data == null) {
-            return const Center(child: Text('Warden not found'));
+            return const Center(child: Text('Diver not found'));
           }
 
           final customer = snapshot.data!;
@@ -148,7 +148,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Chest Statistics
+                // Crate Statistics
                 rentalsAsync.when(
                   data: (rentals) {
                     final customerRentals = rentals.where((r) => r.customerId == customerId).toList();
@@ -169,7 +169,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Chest Statistics',
+                            'Crate Statistics',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 16),
@@ -211,7 +211,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
 
                 const Divider(),
 
-                // Active Chests
+                // Active Crates
                 rentalsAsync.when(
                   data: (rentals) {
                     final activeRentals = rentals
@@ -231,7 +231,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Active Chests',
+                            'Active Crates',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 8),
@@ -299,7 +299,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Open Chest'),
+        label: const Text('Open Crate'),
       ),
     );
   }
@@ -308,9 +308,9 @@ class CustomerDetailsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Warden'),
+        title: const Text('Delete Diver'),
         content: const Text(
-          'Are you sure you want to delete this warden? This action cannot be undone.',
+          'Are you sure you want to delete this diver? This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -333,7 +333,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                   Navigator.pop(context); // Store delete dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Cannot delete: Warden has ${activeRentals.length} active chest(s)'),
+                      content: Text('Cannot delete: Diver has ${activeRentals.length} active crate(s)'),
                       backgroundColor: Colors.orange,
                     ),
                   );
@@ -347,7 +347,7 @@ class CustomerDetailsScreen extends ConsumerWidget {
                 Navigator.pop(context); // Store dialog
                 Navigator.pop(context); // Store details screen
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Warden deleted')),
+                  const SnackBar(content: Text('Diver deleted')),
                 );
               }
             },

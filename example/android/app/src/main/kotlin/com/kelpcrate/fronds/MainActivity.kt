@@ -1,4 +1,4 @@
-package com.birchvault.birches
+package com.kelpcrate.fronds
 
 import io.flutter.embedding.android.FlutterActivity
 

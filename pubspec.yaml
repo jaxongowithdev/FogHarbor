@@ -1,5 +1,5 @@
 name: user_screen
-description: "BirchVault - Offline vault birch book. Track birches, wardens, chests, birch fees, and return dates on device. No sign-in and no network."
+description: "KelpCrate - Offline harbor frond book. Track fronds, divers, crates, frond fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:
